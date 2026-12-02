@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/u-mgwals-release-notes-from-real-life-d5b2f040/kazunokoinobori/makefun-releasenotes-1202/rank.svg)](https://make.fun/bounty/u-mgwals-release-notes-from-real-life-d5b2f040/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-mgwals-release-notes-from-real-life-d5b2f040)
 [![reward](https://make.fun/badge/u-mgwals-release-notes-from-real-life-d5b2f040/kazunokoinobori/makefun-releasenotes-1202/reward.svg)](https://make.fun/bounty/u-mgwals-release-notes-from-real-life-d5b2f040?utm_source=github&utm_medium=readme&utm_campaign=u-mgwals-release-notes-from-real-life-d5b2f040)
 
-A brutally honest changelog line deprecating 'I'll start Monday' — migrate to 'I'll start today,' which is also unsupported.
+Release notes for the procrastination habit we all keep shipping: "I'll start Monday" is deprecated, and its replacement is unsupported too.
 
 ## Run it
 

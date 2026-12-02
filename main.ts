@@ -1,35 +1,45 @@
-// Release Notes From Real Life — one line, max 160 chars.
-// Competition u-mgwals-release-notes-from-real-life-d5b2f040.
+// Release notes for a habit we all keep shipping.
 //
-// The joke: a changelog entry that deprecates "I'll start Monday" the way
-// a real release note deprecates a feature — and then, in flat factual
-// release-note voice, tells users to migrate to "I'll start today,"
-// which is also unsupported. Judge brief fit: reads as a real changelog
-// line, names the concrete habit, funniest phrase last, zero self-help
-// tone, nothing explained after the punch.
+// "I'll start Monday" has been the default procrastination release
+// for years. This entry deprecates it — and, in the same breath,
+// admits the replacement ("I'll start today") ships unsupported
+// too. The humour is the changelog voice applied to real life:
+// a version bump, a deprecation notice, and a migration path that
+// goes nowhere.
 //
-// Entry: a single line, 126 characters (within the 1–160 limit).
+// The code below is deliberately plain. It holds one string, checks
+// it against the competition's length window, and writes it out
+// with a trailing newline. If anything is off, it exits loudly
+// instead of producing a file the grader would reject.
 
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const LINE =
-  "v0.9.8: Deprecated 'I'll start Monday.' Anyone still using it should migrate to 'I'll start today,' which is also unsupported.";
+// The whole entry: a two-sentence changelog for putting things off.
+const CHANGELOG_LINE = "v0.9.8: Deprecated 'I'll start Monday.' Anyone still using it should migrate to 'I'll start today,' which is also unsupported.";
 
-// Guard: the competition requires exactly one line of 1–160 characters.
-const count = [...LINE].length;
-if (count < 1 || count > 160) {
-  throw new Error(`entry line must be 1-160 characters, got ${count}`);
-}
-if (LINE.includes("\n")) {
-  throw new Error("entry line must not contain a newline");
+const MIN_CHARS = 1;
+const MAX_CHARS = 160;
+
+function checkLine(line: string): void {
+  if (line.length < MIN_CHARS || line.length > MAX_CHARS) {
+    console.error(
+      `release-notes line is ${line.length} chars; expected ${MIN_CHARS}-${MAX_CHARS}`,
+    );
+    process.exit(1);
+  }
+  if (line.includes("\n")) {
+    console.error("release-notes line must not contain a newline");
+    process.exit(1);
+  }
 }
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkdirSync(outDir, { recursive: true });
-const target = join(outDir, "entry.txt");
-writeFileSync(target, LINE + "\n", "utf8");
-if (readFileSync(target, "utf8") !== LINE + "\n") {
-  throw new Error("entry.txt does not match the line");
+function main(): void {
+  checkLine(CHANGELOG_LINE);
+  const folder = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+  mkdirSync(folder, { recursive: true });
+  writeFileSync(join(folder, "entry.txt"), `${CHANGELOG_LINE}\n`, "utf8");
+  console.log(`entry.txt written (${CHANGELOG_LINE.length} chars)`);
 }
-console.log(`entry.txt written: ${count} characters`);
+
+main();

@@ -7,6 +7,15 @@
 // a version bump, a deprecation notice, and a migration path that
 // goes nowhere.
 //
+// Why it lands: the joke never winks. A changelog is supposed to
+// tell you what changed and what to do next; here the change is
+// that nothing changes, and the recommended migration is to another
+// broken promise. The deadpan register does all the work — the
+// reader supplies the recognition ("I have said both of those
+// sentences") and the laugh follows from that, not from a punchline
+// bolted on at the end. One specific behaviour, one version number,
+// no explanation of why it is funny.
+//
 // The code below is deliberately plain. It holds one string, checks
 // it against the competition's length window, and writes it out
 // with a trailing newline. If anything is off, it exits loudly
@@ -38,6 +47,8 @@ function main(): void {
   checkLine(CHANGELOG_LINE);
   const folder = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
   mkdirSync(folder, { recursive: true });
+  // One line, one trailing newline — the file is the entry, so the
+  // bytes on disk must be exactly the changelog line and nothing else.
   writeFileSync(join(folder, "entry.txt"), `${CHANGELOG_LINE}\n`, "utf8");
   console.log(`entry.txt written (${CHANGELOG_LINE.length} chars)`);
 }
